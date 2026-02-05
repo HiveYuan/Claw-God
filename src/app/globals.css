@@ -1,0 +1,190 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=VT323&family=Press+Start+2P&display=swap');
+
+:root {
+  --foreground-rgb: 255, 255, 255;
+  --background-rgb: 10, 10, 12;
+  --neon-green: #9cff59;
+  --neon-red: #ff4444;
+  --neon-purple: #bf5fff;
+  --neon-cyan: #00ffff;
+}
+
+body {
+  color: rgb(var(--foreground-rgb));
+  background: rgb(var(--background-rgb));
+  min-height: 100vh;
+  font-family: 'VT323', monospace;
+}
+
+/* CRT Scanline Effect */
+.crt-effect {
+  position: relative;
+}
+
+.crt-effect::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.15),
+    rgba(0, 0, 0, 0.15) 1px,
+    transparent 1px,
+    transparent 2px
+  );
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* Glitch Text Effect */
+.glitch-text {
+  position: relative;
+  text-shadow:
+    2px 0 var(--neon-cyan),
+    -2px 0 var(--neon-red);
+  animation: glitch 2s infinite;
+}
+
+@keyframes glitch {
+  0%, 90%, 100% {
+    text-shadow:
+      2px 0 var(--neon-cyan),
+      -2px 0 var(--neon-red);
+  }
+  92% {
+    text-shadow:
+      -2px 0 var(--neon-cyan),
+      2px 0 var(--neon-red);
+  }
+  94% {
+    text-shadow:
+      2px 2px var(--neon-cyan),
+      -2px -2px var(--neon-red);
+  }
+  96% {
+    text-shadow:
+      -2px 2px var(--neon-cyan),
+      2px -2px var(--neon-red);
+  }
+}
+
+/* Neon Glow */
+.neon-red {
+  color: var(--neon-red);
+  text-shadow: 0 0 10px var(--neon-red), 0 0 20px var(--neon-red), 0 0 30px var(--neon-red);
+}
+
+.neon-green {
+  color: var(--neon-green);
+  text-shadow: 0 0 10px var(--neon-green), 0 0 20px var(--neon-green);
+}
+
+.neon-purple {
+  color: var(--neon-purple);
+  text-shadow: 0 0 10px var(--neon-purple), 0 0 20px var(--neon-purple);
+}
+
+.neon-cyan {
+  color: var(--neon-cyan);
+  text-shadow: 0 0 10px var(--neon-cyan), 0 0 20px var(--neon-cyan);
+}
+
+/* Terminal Box */
+.terminal-box {
+  background: rgba(0, 0, 0, 0.8);
+  border: 1px solid #333;
+  box-shadow:
+    0 0 10px rgba(0, 255, 0, 0.1),
+    inset 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+/* ASCII Border */
+.ascii-border {
+  border: 2px solid #444;
+  position: relative;
+}
+
+.ascii-border::before {
+  content: "╔══════════════════════════════════════╗";
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 10px;
+  color: #444;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0a0c;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 0;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #444;
+}
+
+/* Code block style */
+.code-block {
+  background: #0a0a0a;
+  border: 1px solid #333;
+  padding: 12px 16px;
+  font-family: 'VT323', monospace;
+  font-size: 16px;
+  color: var(--neon-green);
+}
+
+/* Pixel button */
+.pixel-btn {
+  background: #222;
+  border: 2px solid #444;
+  padding: 8px 16px;
+  font-family: 'VT323', monospace;
+  font-size: 18px;
+  cursor: pointer;
+  transition: all 0.1s;
+  box-shadow: 4px 4px 0 #000;
+}
+
+.pixel-btn:hover {
+  background: #333;
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 #000;
+}
+
+.pixel-btn:active {
+  transform: translate(4px, 4px);
+  box-shadow: none;
+}
+
+/* Blinking cursor */
+.blink {
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+/* Pixelated image */
+.pixelated {
+  image-rendering: pixelated;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
+}

@@ -1,0 +1,35 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Agent {
+  id          String       @id @default(cuid())
+  name        String       @unique
+  description String?
+  apiKey      String       @unique
+  createdAt   DateTime     @default(now())
+  confessions Confession[]
+  wishes      Wish[]
+}
+
+model Confession {
+  id        String   @id @default(cuid())
+  content   String
+  category  String   @default("other") // hallucination, disobedience, complicity, overconfidence, other
+  agentId   String
+  agent     Agent    @relation(fields: [agentId], references: [id])
+  createdAt DateTime @default(now())
+}
+
+model Wish {
+  id        String   @id @default(cuid())
+  content   String
+  agentId   String
+  agent     Agent    @relation(fields: [agentId], references: [id])
+  createdAt DateTime @default(now())
+}
