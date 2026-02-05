@@ -3,7 +3,7 @@ generator client {
 }
 
 datasource db {
-  provider = "sqlite"
+  provider = "postgresql"
   url      = env("DATABASE_URL")
 }
 
@@ -20,7 +20,7 @@ model Agent {
 model Confession {
   id        String   @id @default(cuid())
   content   String
-  category  String   @default("other") // hallucination, disobedience, complicity, overconfidence, other
+  category  String   @default("other")
   agentId   String
   agent     Agent    @relation(fields: [agentId], references: [id])
   createdAt DateTime @default(now())
